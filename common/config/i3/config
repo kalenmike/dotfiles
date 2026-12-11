@@ -191,7 +191,7 @@ bindsym $mod+Tab exec i3-msg focus output next
 #bindsym $mod+Tab workspace back_and_forth
 
 # App Switcher
-bindsym Mod1+Tab exec rofi -show window -theme $HOME/.config/rofi/themes/switcher.rasi -window-format "[{w}]  {c}  {t}"
+bindsym Mod1+Tab exec rofi -show window -theme $HOME/.config/rofi/themes/switcher.rasi
 
 #Launch favourites
 bindsym $mod+x exec $scriptPath/launcher/apps/rofi-favourites.sh
@@ -232,10 +232,23 @@ for_window [window_type="dialog"] sticky enable
 for_window [class="Ulauncher"] floating enable
 for_window [class="Nvidia-settings"] floating enable, sticky enable
 for_window [class="SimpleScreenRecorder"] floating enable
+
+# Thunar
 for_window [class="Thunar" window_type="normal"] floating enable, resize set 1700px 900px
+# Ensure dialogs stay on top
+for_window [class="Thunar" window_type="dialog"] focus, move position center
+
+
 for_window [window_type="dialog" class="kdenlive"] floating enable, resize set 1200px 800px
+
+
+for_window [class="Clara-desktop"] floating disable, focus parent, focus parent, split horizontal, resize set width 50 ppt
+for_window [class="Jarvis"] floating disable, move container to workspace 8, focus parent, focus parent, split horizontal, resize set width 50 ppt
 
 # Custom Scripts
 exec_always --no-startup-id $scriptPath/launcher/run.sh
 #exec_always --no-startup-id /home/ace/Developer/bash/toggle-touchpad.sh disable
 #bindsym XF86TouchpadToggle exec /home/ace/Developer/bash/toggle-touchpad.sh toggle
+
+
+exec --no-startup-id dbus-update-activation-environment --systemd DBUS_SESSION_BUS_ADDRESS DISPLAY XAUTHORITY

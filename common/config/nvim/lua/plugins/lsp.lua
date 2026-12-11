@@ -141,19 +141,29 @@ return {
 
     -- Define the configuration for pyright
     vim.lsp.config("pyright", {
+      before_init = function(_, config)
+        local root = config.root_dir or vim.fn.getcwd()
+        local venv_python = root .. "/.venv/bin/python"
+        local local_venv_python = vim.fn.getcwd() .. "/.venv/bin/python"
+
+        config.settings = config.settings or {}
+        config.settings.python = config.settings.python or {}
+
+        if vim.fn.filereadable(venv_python) == 1 then
+          config.settings.python.pythonPath = venv_python
+          config.settings.python.venvPath = root
+          config.settings.python.venv = ".venv"
+        elseif vim.fn.filereadable(local_venv_python) == 1 then
+          config.settings.python.pythonPath = local_venv_python
+          config.settings.python.venvPath = vim.fn.getcwd()
+          config.settings.python.venv = ".venv"
+        else
+          config.settings.python.pythonPath = "python3"
+        end
+      end,
       settings = {
         python = {
-          -- Look for the python binary in the local .venv
-          -- 'uv' puts the binary at .venv/bin/python
-          pythonPath = (function()
-            local venv = vim.fn.getcwd() .. "/.venv/bin/python"
-            if vim.loop.fs_stat(venv) then
-              return venv
-            end
-            return "python3" -- fallback
-          end)(),
           analysis = {
-            -- Tells Pyright that 'src' contains your modules
             extraPaths = { "src" },
             autoSearchPaths = true,
             useLibraryCodeForTypes = true,

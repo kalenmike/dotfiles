@@ -2,7 +2,7 @@
 
 # Configuration
 TEMPLATE_DIR="$HOME/Projects/linux/scripts/missions/templates"
-LOG_DIR="$HOME/Neuronet/Capture/Missions"
+LOG_DIR="$HOME/Documents/Neuronet/Capture/Missions"
 MISSION_DIR="/tmp/active_missions"
 STATE_FILE="$MISSION_DIR/state.json"
 

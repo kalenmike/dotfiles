@@ -1,13 +1,13 @@
-function psa(){
-    if [ -n "$1" ]; then
-        first=$1
-        grep_process="[${first:0:1}]${first:1}"
-        if [ -n "$2" ]; then
-            grep_process="$grep_process ${@:2}"
-        fi
-        echo "Matching : '$grep_process'"
-        ps aux | head -n 1
-        ps aux | grep --color=auto "$grep_process"
-    fi
+function psa () {
+	if [ -n "$1" ]; then
+		local first="$1"
+		local grep_process="[${first[1,1]}]${first[2,-1]}"
+		if [ -n "$2" ]; then
+			shift
+			grep_process="$grep_process $*"
+		fi
+		echo "Matching : '$grep_process'"
+		ps aux | head -n 1
+		ps aux | grep --color=auto "$grep_process"
+	fi
 }
-

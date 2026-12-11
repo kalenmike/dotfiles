@@ -15,6 +15,8 @@ return {
       ["env"] = { "shfmt" },
       sql = { "pgformatter" },
       markdown = { "prettier" },
+      yml = { "prettier" },
+      yaml = { "prettier" },
       ["markdown.mdx"] = { "prettier" },
     },
 

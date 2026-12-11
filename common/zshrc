@@ -31,10 +31,9 @@ export VISUAL="$HOME/.local/bin/nvim-editor"
 
 # Go
 export GOBIN=~/.local/bin
+export GOMODCACHE="$HOME/.cache/go/mod"
 export PATH=$PATH:/usr/local/go/bin
 
-# Opencode
-export PATH=/home/jet/.opencode/bin:$PATH
 
 # Add support for LS_COLORS
 export LS_COLORS="$(vivid generate catppuccin-macchiato)"
@@ -52,6 +51,10 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+
+# mise
+eval "$(~/.local/bin/mise activate zsh)"
 
 
 # GPG and PAM
@@ -103,7 +106,6 @@ plugins=(
   git
   zsh-syntax-highlighting
   processes
-  nvm
 )
 
 # Load plugins
@@ -163,7 +165,6 @@ alias ssh-add="ssh_add_overwrite"
 alias ch=cheat_sheet
 alias t="tmux_attach"
 alias bc="bc -l"
-alias opencode='source ~/.nvm/nvm.sh && GOOGLE_API_KEY=$(pass api/google-ai) OPENROUTER_API_KEY=$(pass api/openrouter) firejail --profile=opencode --whitelist="$(pwd)" opencode'
 alias sp="spotify_player"
 alias lg="lazygit"
 alias dp="_doti_push"
@@ -180,6 +181,13 @@ alias g="goose_tty"
 alias pd="pnpm dev"
 
 alias supa="pnpm dlx tsx ~/Projects/linux/scripts/supabase/helper.ts"
+alias git-stats='watch -n 5 -c "git -c color.ui=always diff HEAD --stat"'
+alias git-logs='watch -n 5 -c "git -c color.ui=always log -n 20 --graph --oneline"'
+alias gdash='/home/jet/Projects/linux/scripts/git-dashboard2.sh'
+
+alias oc_switch="~/Projects/linux/scripts/opencode-switch.sh"
+alias opencode-docker="docker exec -it opencode-active opencode"
+alias oc_active='docker inspect opencode-active --format='\''{{range .Mounts}}{{if eq (index (split .Destination "/") 1) "workspace"}}{{.Source}}{{end}}{{end}}'\'''
 
 # alias rbi="/home/ace/Projects/scripts/remove-bg-image.sh && /home/ace/Projects/scripts/launch/launch-bgimage.sh now"
 # alias chat="/home/ace/Projects/playground/chatgpt-cli/chat"
@@ -212,26 +220,28 @@ function rembg() {
     LD_LIBRARY_PATH="$HOME/.local/share/uv/tools/rembg/lib/python3.12/site-packages/nvidia/cublas/lib:$HOME/.local/share/uv/tools/rembg/lib/python3.12/site-packages/nvidia/cudnn/lib" command rembg "$@"
 }
 
-function open_nvim_job(){
-
-  # If has args open nvim
+function open_nvim_job() {
   if [ $# -gt 0 ]; then
-    lazynvm && nvim "$@"
+    nvim "$@"
     return
   fi
 
-  # Check if there is a job containing 'nvim' in the current shell's background
-  local nvim_job=$(jobs | grep "nvim" | awk -F'[][]' '{print $2}')
+  local nvim_job
+  nvim_job=$(jobs | grep -m1 "nvim" | awk -F'[][]' '{print $2}')
 
   if [[ -n "$nvim_job" ]]; then
-    # Bring the existing nvim job to the foreground
-    fg %"$nvim_job"
+    local reply
+    read -r "reply?You have a running nvim. Do you want to open that? [Y/n] "
+    if [[ -z "$reply" || "$reply" =~ ^[Yy]$ ]]; then
+      fg %"$nvim_job"
+    else
+      nvim
+    fi
   else
-    # No nvim job found, start a new one
-    # If arguments are passed (like a filename), use them
-    lazynvm && nvim "$@"
+    nvim
   fi
 }
+
 
 function _doti_push() {
     local TARGET_DIR="$HOME/Projects/linux"
@@ -313,19 +323,19 @@ function asm_run() {
 }
 
 
-function nn() {
-  if [ -z "$*" ]; then echo -e "Neuronet Notes\nUsage: nn <search-term>"; return 1; fi
-
-  local query="$*"
-  
-    rg --color=always --line-number --no-heading --smart-case "$query" ~/Neuronet | \
-    fzf --ansi \
-     --color "hl:-1:underline,hl+:-1:underline:bold" \
-     --delimiter : \
-     --preview 'bat --color=always --highlight-line {2} {1}' \
-     --preview-window 'up,60%,border-bottom,+{2}+3/3' \
-     | cut -d: -f1 | xargs -I {} nvim "{}"
-}
+# function nn() {
+#   if [ -z "$*" ]; then echo -e "Neuronet Notes\nUsage: nn <search-term>"; return 1; fi
+#
+#   local query="$*"
+#
+#     rg --color=always --line-number --no-heading --smart-case "$query" ~/Neuronet | \
+#     fzf --ansi \
+#      --color "hl:-1:underline,hl+:-1:underline:bold" \
+#      --delimiter : \
+#      --preview 'bat --color=always --highlight-line {2} {1}' \
+#      --preview-window 'up,60%,border-bottom,+{2}+3/3' \
+#      | cut -d: -f1 | xargs -I {} nvim "{}"
+# }
 
 # ============================================================
 # 8. Custom Hooks
@@ -366,3 +376,13 @@ eval "$(starship init zsh)"
 
 # Add zoxide
 eval "$(zoxide init zsh)"
+
+# bun completions
+[ -s "/home/jet/.bun/_bun" ] && source "/home/jet/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# opencode
+export PATH=/home/jet/.opencode/bin:$PATH

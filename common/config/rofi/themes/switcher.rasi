@@ -1,54 +1,99 @@
+/*
+ * Window switcher - grid layout
+ *
+ * Card layout:  ICON
+ *               Window Title - workspace
+ */
+
 configuration {
-    font: "FiraCode Nerd Font Mono 11";
+    font: "JetBrainsMono Nerd Font Mono 11";
     show-icons: true;
     icon-theme: "Papirus";
-    display-drun: "Applications";
-    drun-display-format: "{name}";
+    display-window: " ";
     disable-history: false;
     sidebar-mode: false;
+
+    /*
+     * Rofi escapes the window fields for us, so Pango markup is safe here.
+     * The :-1 length disables rofi padding each title to the longest title,
+     * which was what made the line balloon out and ellipsize.
+     */
+    window-format: "{t:-1}<span size='x-small' alpha='55%'> {w:-1}</span>";
 }
 
-@import "~/.config/rofi/themes/rose-pine.rasi" 
+@import "~/.config/rofi/themes/colors.rasi"
 
 window {
     transparency: "real";
-    background-color: @bg;
+    background-color: @bg-light;
     text-color: @fg;
     border: @border-width;
-    border-color: @secondary;
+    border-color: @bg-dark;
     border-radius: @radius;
-    width: 700px;
+    width: 1580px;
     location: center;
     x-offset: 0;
     y-offset: 0;
 }
 
+mainbox {
+    background-color: @bg-light;
+    border: 0px;
+    children: [ inputbar, listview ];
+    spacing: 2%;
+    padding: 2% 1% 2% 1%;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    background-color: @bg-dark;
+    text-color: @disabled;
+    expand: false;
+    border-radius: @radius;
+    padding: 0.4% 1%;
+}
+
+prompt {
+    enabled: true;
+    padding: 10px 10px 10px 16px;
+    background-color: @transparent;
+    text-color: @disabled;
+    font: "JetBrainsMono Nerd Font 20";
+}
+
+entry {
+    background-color: @transparent;
+    text-color: @fg;
+    placeholder-color: @disabled;
+    placeholder: "Search windows";
+    font: "JetBrainsMono Nerd Font Mono 16";
+    expand: true;
+    horizontal-align: 0;
+    vertical-align: 0.5;
+    padding: 10px 16px 10px 0px;
+    blink: true;
+}
+
 listview {
     background-color: @transparent;
     padding: 0px;
-    columns: 1;
-    lines: 5;
+    columns: 4;
+    lines: 4;
+    fixed-columns: true;
+    fixed-height: true;
     spacing: 1%;
-    cycle: false;
-    dynamic: true;
+    cycle: true;
+    dynamic: false;
     layout: vertical;
 }
 
-mainbox {
-    background-color: @transparent;
-    border: 0% 0% 0% 0%;
-    border-radius: 0% 0% 0% 0%;
-    children: [ listview];
-    spacing: 2%;
-    padding: 7px 7px 7px 7px;
-}
-
 element {
-    background-color: @bg;
+    background-color: @transparent;
     text-color: @fg;
-    orientation: horizontal;
-    border-radius: 0%;
-    padding: 1% 0.5% 1% 0.75%;
+    orientation: vertical;
+    border-radius: @radius;
+    padding: 12px 8px;
+    spacing: 6px;
 }
 
 element-icon {
@@ -56,23 +101,26 @@ element-icon {
     text-color: inherit;
     horizontal-align: 0.5;
     vertical-align: 0.5;
-    size: 24px;
+    size: 60px;
     border: 0px;
 }
 
 element-text {
     background-color: @transparent;
     text-color: inherit;
+    font: "JetBrainsMono Nerd Font Mono 16";
     expand: true;
-    horizontal-align: 0;
+    horizontal-align: 0.5;
     vertical-align: 0.5;
-    margin: 0% 0.25% 0% 0.25%;
+    markup: true;
+    margin: 0px;
+    padding: 0px;
 }
 
 element selected {
-    background-color: @primary;
-    text-color: @bg;
-    border: 0% 0% 0% 0%;
+    background-color: @bg-dark;
+    text-color: @secondary;
+    border: 0px;
     border-radius: @radius;
     border-color: @transparent;
 }
