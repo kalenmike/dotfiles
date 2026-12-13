@@ -1,6 +1,9 @@
 lazy-lock.json
-common/config/nvim/lazy-lock.json
-common/config/tmux/plugins/
+nvim/lazy-lock.json
+tmux/plugins/
 *.log
-common/config/notey/db/clip.md
-common/config/notey/db/reminders.md
+notey/db/clip.md
+notey/db/reminders.md
+node_modules/
+
+

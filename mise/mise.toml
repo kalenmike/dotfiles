@@ -1,0 +1,93 @@
+[env]
+DOTFILES_DIR = "~/Projects/linux"
+
+[bootstrap.packages]
+# Base Setup
+"apt:xserver-xorg" = {}
+"apt:xinit" = {}
+# "apt:i3" = {}
+# "apt:xrandr" = {}
+# "apt:dmenu" = {}
+"apt:network-manager" = {}
+# "apt:network-manager-applet" = {}
+# "apt:pulseaudio" = {}
+"apt:alsa-utils" = {}
+"apt:pavucontrol" = {}
+"apt:xterm" = {} # Fallback terminal
+
+# Rice
+# "apt:polybar" = {}
+"apt:arandr" = {}
+"apt:picom" = {}
+"apt:feh" = {}
+"apt:lxappearance" = {}
+"apt:conky-all" = {}
+"apt:cmatrix" = {}
+"apt:fontconfig" = {}
+
+# Essentials
+"apt:kitty" = {}
+"apt:zsh" = {}
+"apt:htop" = {}
+"apt:bc" = {}
+"apt:tmux" = {}
+"apt:unzip" = {}
+"apt:curl" = {}
+"apt:openssh-server" = {}
+"apt:build-essential" = {}
+"apt:sshfs" = {} # Mount folders via SSH
+"apt:pass" = {}
+"apt:bind9-dnsutils" = {}
+"apt:wireguard" = {}
+"apt:ffmpeg" = {}
+
+# Helpful
+"apt:ncdu" = {}
+"apt:rsync" = {}
+"apt:flameshot" = {}
+"apt:imagemagick" = {}
+"apt:vlc" = {}
+"apt:zoxide" = {}
+"apt:thunar" = {}
+"apt:jdupes" = {}
+
+[tools]
+lazygit = "latest"
+fzf = "latest"
+bat = "latest"
+rg = "latest"
+node = "lts"
+pnpm = "latest"
+python = "latest"
+go = "latest"
+rust = "latest"
+7zip = "latest"
+uv = "latest"
+neovim = "latest"
+# starship = "latest"
+vivid = "latest"
+
+[dotfiles]
+"~/.bashrc" = { source = "../bash/bashrc", mode = "symlink" }
+"~/.profile" = { source = "../bash/profile", mode = "symlink" }
+"~/.zshrc" = { source = "../zsh/zshrc", mode = "symlink" }
+"~/.zshenv" = { source = "../zsh/zshenv", mode = "symlink" }
+"~/.zprofile" = { source = "../zsh/zprofile", mode = "symlink" }
+"~/.gitconfig" = { source = "../git/config", mode = "symlink" }
+"~/.config/btop" = { source = "../btop", mode = "symlink" }
+"~/.config/conky" = { source = "../conky", mode = "symlink" }
+"~/.config/dunst" = { source = "../dunst", mode = "symlink" }
+"~/.config/tmux" = { source = "../tmux", mode = "symlink" }
+"~/.config/glava" = { source = "../glava", mode = "symlink" }
+"~/.config/i3" = { source = "../i3", mode = "symlink" }
+"~/.config/kitty" = { source = "../kitty", mode = "symlink" }
+"~/.config/nvim" = { source = "../nvim", mode = "symlink" }
+"~/.config/picom" = { source = "../picom", mode = "symlink" }
+"~/.config/polybar" = { source = "../polybar", mode = "symlink" }
+"~/.config/rofi" = { source = "../rofi", mode = "symlink" }
+"~/.config/starship" = { source = "../starship", mode = "symlink" }
+"~/.config/zsh" = { source = "../zsh", mode = "symlink" }
+"~/.tmux.conf" = { source = "../tmux/tmux.conf", mode = "symlink" }
+"~/.vimrc" = { source = "../vim/vimrc", mode = "symlink" }
+"~/.xinitrc" = { source = "../x/xinitrc", mode = "symlink" }
+"~/.Xresources" = { source = "../x/xresources", mode = "symlink" }
